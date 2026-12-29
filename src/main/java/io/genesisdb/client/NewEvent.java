@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public final class NewEvent {
     private final String source;
+    private final String tags;
     private final String subject;
     private final String type;
     private final Object data;
@@ -23,6 +24,11 @@ public final class NewEvent {
     }
 
     public NewEvent(String source, String subject, String type, Object data, CommitOptions options) {
+        this(source, subject, type, data, options, null);
+    }
+
+    private NewEvent(String source, String subject, String type, Object data, CommitOptions options, String tags) {
+        this.tags = tags;
         this.source = source;
         this.subject = subject;
         this.type = type;
@@ -32,7 +38,16 @@ public final class NewEvent {
 
     /** Store the payload as reference data, so it can be erased later without breaking the hash chain. */
     public NewEvent asReference() {
-        return new NewEvent(source, subject, type, data, CommitOptions.STORE_AS_REFERENCE);
+        return new NewEvent(source, subject, type, data, CommitOptions.STORE_AS_REFERENCE, tags);
+    }
+
+    public NewEvent withTags(String encodedTags) {
+        return new NewEvent(source, subject, type, data, options, encodedTags);
+    }
+
+    @JsonProperty("tags")
+    public String getTags() {
+        return tags;
     }
 
     @JsonProperty("source")

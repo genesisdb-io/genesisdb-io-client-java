@@ -42,6 +42,13 @@ public final class Event {
         this.hash = hash == null ? "" : hash;
     }
 
+    @JsonProperty("tags")
+    private String tags;
+
+    public String getTags() {
+        return tags;
+    }
+
     public String getSource() {
         return source;
     }

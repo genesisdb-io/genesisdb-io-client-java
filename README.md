@@ -2,7 +2,7 @@
 
 The official client for [GenesisDB](https://www.genesisdb.io), the open source event sourcing database. Java 11+, built on `java.net.http`, Jackson for JSON, works from Kotlin and Scala as well.
 
-> **Version 2.0.0 targets GenesisDB 2.0 and is not compatible with GenesisDB 1.x servers or with the 1.x client API.** Routes, configuration, type names and method signatures have changed. Keep a 1.x client for a 1.x server.
+> **Version 2.1.0 targets GenesisDB 2.1 and is not compatible with GenesisDB 1.x servers or with the 1.x client API.** Routes, configuration, type names and method signatures have changed. Keep a 1.x client for a 1.x server.
 >
 > Existing 1.x clients keep working against a GenesisDB 2.0 server, which still serves the unchanged 1.x API under `/api/v1`, so the server can be upgraded first and the clients at your own pace. New 2.0 features (stored events returned by commit, upper bounds, schemas, typed errors) need this 2.0.0 client.
 
@@ -10,12 +10,12 @@ The official client for [GenesisDB](https://www.genesisdb.io), the open source e
 <dependency>
     <groupId>io.genesisdb</groupId>
     <artifactId>genesisdb</artifactId>
-    <version>2.0.0</version>
+    <version>2.1.0</version>
 </dependency>
 ```
 
 ```kotlin
-implementation("io.genesisdb:genesisdb:2.0.0")
+implementation("io.genesisdb:genesisdb:2.1.0")
 ```
 
 ## Quick start
@@ -104,6 +104,8 @@ consumer.interrupt(); // stops the subscription
 `interval` is the poll interval (default 1 s). The bound options of `fetch` work here as well through `SubscribeOptions.fetch(...)`, so a consumer that persists the last processed event ID resumes with `lowerBound`. A stream the server ends with an error throws `GenesisDbException`.
 
 ## Queries
+
+Use `e.tags CONTAINS 'a'` with `AND`, `OR` and parentheses in queries and preconditions. Keep `IN` for scalar fields.
 
 [GDBQL](https://github.com/genesisdb-io/genesisdb/blob/main/docs/gdbql.md) runs on the server. Results come back as rows, a bare aggregate as a single-element list.
 

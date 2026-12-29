@@ -8,9 +8,9 @@ import java.util.Map;
 /** A precondition that is checked atomically with the commit. Build one with the static factories. */
 public final class Precondition {
     private final String type;
-    private final Map<String, String> payload;
+    private final Map<String, Object> payload;
 
-    private Precondition(String type, String key, String value) {
+    private Precondition(String type, String key, Object value) {
         this.type = type;
         this.payload = Collections.singletonMap(key, value);
     }
@@ -25,6 +25,11 @@ public final class Precondition {
         return new Precondition("isSubjectExisting", "subject", subject);
     }
 
+    /** Requires every tag on one previously committed event. */
+    public static Precondition hasTags(String... tags) {
+        return new Precondition("hasTags", "tags", java.util.List.of(tags));
+    }
+
     /** Holds when the GDBQL query result is true. */
     public static Precondition isQueryResultTrue(String query) {
         return new Precondition("isQueryResultTrue", "query", query);
@@ -36,7 +41,7 @@ public final class Precondition {
     }
 
     @JsonProperty("payload")
-    public Map<String, String> getPayload() {
+    public Map<String, Object> getPayload() {
         return payload;
     }
 }
